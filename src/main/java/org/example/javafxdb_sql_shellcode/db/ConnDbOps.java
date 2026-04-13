@@ -1,153 +1,156 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package org.example.javafxdb_sql_shellcode.db;
 
-import java.sql.Connection;
-import java.sql.DriverManager;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
-import java.sql.Statement;
+import org.example.javafxdb_sql_shellcode.Person;
+import java.sql.*;
+import java.util.ArrayList;
+import java.util.List;
 
-/**
- *
- * @author MoaathAlrajab
- */
 public class ConnDbOps {
-    // Embedded Derby URL with auto-create
-    final String MYSQL_SERVER_URL = "jdbc:derby:DBname;create=true";
+
     final String DB_URL = "jdbc:derby:DBname;create=true";
+    private Connection conn = null;
 
-    
-    public  boolean connectToDatabase() {
-        boolean hasRegistredUsers = false;
-
-
-
+    public boolean connectToDatabase() {
+        boolean hasRegisteredUsers = false;
         try {
-            // Connect to embedded Derby database (created automatically via ;create=true)
-            Connection conn = DriverManager.getConnection(DB_URL);
-            Statement statement = conn.createStatement();
-
-            // Create the "users" table if it doesn't exist (Derby syntax)
-            String sql = "CREATE TABLE users ("
-                    + "id INT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY,"
-                    + "name VARCHAR(200) NOT NULL,"
-                    + "email VARCHAR(200) NOT NULL UNIQUE,"
-                    + "phone VARCHAR(200),"
-                    + "address VARCHAR(200),"
-                    + "password VARCHAR(200) NOT NULL"
-                    + ")";
-            try {
-                statement.executeUpdate(sql);
-            } catch (SQLException ex) {
-                // Table already exists (Derby error code 'X0Y32')
-                if (!ex.getSQLState().equals("X0Y32")) {
-                    throw ex;
-                }
+            conn = DriverManager.getConnection(DB_URL);
+            createOrUpdateTable();
+            try (Statement stmt = conn.createStatement();
+                 ResultSet rs = stmt.executeQuery("SELECT COUNT(*) FROM users")) {
+                if (rs.next() && rs.getInt(1) > 0) hasRegisteredUsers = true;
             }
-
-            //check if we have users in the table users
-            statement = conn.createStatement();
-            ResultSet resultSet = statement.executeQuery("SELECT COUNT(*) FROM users");
-
-            if (resultSet.next()) {
-                int numUsers = resultSet.getInt(1);
-                if (numUsers > 0) {
-                    hasRegistredUsers = true;
-                }
-            }
-
-            statement.close();
-            conn.close();
-
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-
-        return hasRegistredUsers;
-    }
-
-    public  void queryUserByName(String name) {
-
-
-        try {
-            Connection conn = DriverManager.getConnection(DB_URL);
-            String sql = "SELECT * FROM users WHERE name = ?";
-            PreparedStatement preparedStatement = conn.prepareStatement(sql);
-            preparedStatement.setString(1, name);
-
-            ResultSet resultSet = preparedStatement.executeQuery();
-
-            while (resultSet.next()) {
-                int id = resultSet.getInt("id");
-                String email = resultSet.getString("email");
-                String phone = resultSet.getString("phone");
-                String address = resultSet.getString("address");
-                System.out.println("ID: " + id + ", Name: " + name + ", Email: " + email + ", Phone: " + phone + ", Address: " + address);
-            }
-
-            preparedStatement.close();
-            conn.close();
+            System.out.println("Connected to Derby DB.");
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("Connection failed: " + e.getMessage());
         }
+        return hasRegisteredUsers;
     }
 
-    public  void listAllUsers() {
+    private Connection getConn() throws SQLException {
+        if (conn == null || conn.isClosed()) connectToDatabase();
+        return conn;
+    }
 
-
-
-        try {
-            Connection conn = DriverManager.getConnection(DB_URL);
-            String sql = "SELECT * FROM users ";
-            PreparedStatement preparedStatement = conn.prepareStatement(sql);
-
-            ResultSet resultSet = preparedStatement.executeQuery();
-
-            while (resultSet.next()) {
-                int id = resultSet.getInt("id");
-                String name = resultSet.getString("name");
-                String email = resultSet.getString("email");
-                String phone = resultSet.getString("phone");
-                String address = resultSet.getString("address");
-                System.out.println("ID: " + id + ", Name: " + name + ", Email: " + email + ", Phone: " + phone + ", Address: " + address);
-            }
-
-            preparedStatement.close();
-            conn.close();
+    private void createOrUpdateTable() {
+        String create = "CREATE TABLE users ("
+                + "id INT NOT NULL PRIMARY KEY GENERATED ALWAYS AS IDENTITY,"
+                + "name VARCHAR(200) NOT NULL,"
+                + "email VARCHAR(200) NOT NULL UNIQUE,"
+                + "phone VARCHAR(200),"
+                + "address VARCHAR(200),"
+                + "password VARCHAR(200) NOT NULL)";
+        try (Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate(create);
         } catch (SQLException e) {
-            e.printStackTrace();
-        }
-    }
-
-    public  void insertUser(String name, String email, String phone, String address, String password) {
-
-
-        try {
-            Connection conn = DriverManager.getConnection(DB_URL);
-            String sql = "INSERT INTO users (name, email, phone, address, password) VALUES (?, ?, ?, ?, ?)";
-            PreparedStatement preparedStatement = conn.prepareStatement(sql);
-            preparedStatement.setString(1, name);
-            preparedStatement.setString(2, email);
-            preparedStatement.setString(3, phone);
-            preparedStatement.setString(4, address);
-            preparedStatement.setString(5, password);
-
-            int row = preparedStatement.executeUpdate();
-
-            if (row > 0) {
-                System.out.println("A new user was inserted successfully.");
+            if (!e.getSQLState().equals("X0Y32")) {
+                System.err.println("Table error: " + e.getMessage());
             }
+        }
+        try (Statement stmt = conn.createStatement()) {
+            stmt.executeUpdate("ALTER TABLE users ADD COLUMN photo_path VARCHAR(255)");
+        } catch (SQLException ignored) {}
+    }
 
-            preparedStatement.close();
-            conn.close();
+    public boolean insertPerson(Person p) {
+        String sql = "INSERT INTO users (name, email, phone, address, password, photo_path) VALUES (?, ?, ?, ?, ?, ?)";
+        try (PreparedStatement ps = getConn().prepareStatement(sql)) {
+            ps.setString(1, p.getFirstName() + " " + p.getLastName());
+            ps.setString(2, p.getEmail());
+            ps.setString(3, p.getPhone());
+            ps.setString(4, p.getAddress());
+            ps.setString(5, p.getPassword());
+            ps.setString(6, p.getPhotoPath());
+            ps.executeUpdate();
+            return true;
         } catch (SQLException e) {
-            e.printStackTrace();
+            System.err.println("Insert failed: " + e.getMessage());
+            return false;
         }
     }
 
-    
+    public void insertUser(String name, String email, String phone, String address, String password) {
+        String[] parts = name.split(" ", 2);
+        insertPerson(new Person(parts[0], parts.length > 1 ? parts[1] : "", email, phone, address, password));
+    }
+
+    public List<Person> getAllPersons() {
+        List<Person> list = new ArrayList<>();
+        try (Statement stmt = getConn().createStatement();
+             ResultSet rs = stmt.executeQuery("SELECT * FROM users")) {
+            while (rs.next()) list.add(mapRow(rs));
+        } catch (SQLException e) {
+            System.err.println("getAllPersons failed: " + e.getMessage());
+        }
+        return list;
+    }
+
+    public void listAllUsers() {
+        getAllPersons().forEach(System.out::println);
+    }
+
+    public List<Person> queryByName(String name) {
+        List<Person> list = new ArrayList<>();
+        String sql = "SELECT * FROM users WHERE UPPER(name) LIKE ?";
+        try (PreparedStatement ps = getConn().prepareStatement(sql)) {
+            ps.setString(1, "%" + name.toUpperCase() + "%");
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) list.add(mapRow(rs));
+            }
+        } catch (SQLException e) {
+            System.err.println("Query failed: " + e.getMessage());
+        }
+        return list;
+    }
+
+    public void queryUserByName(String name) {
+        queryByName(name).forEach(System.out::println);
+    }
+
+    public boolean updatePerson(Person p) {
+        String sql = "UPDATE users SET name=?, email=?, phone=?, address=?, password=?, photo_path=? WHERE id=?";
+        try (PreparedStatement ps = getConn().prepareStatement(sql)) {
+            ps.setString(1, p.getFirstName() + " " + p.getLastName());
+            ps.setString(2, p.getEmail());
+            ps.setString(3, p.getPhone());
+            ps.setString(4, p.getAddress());
+            ps.setString(5, p.getPassword());
+            ps.setString(6, p.getPhotoPath());
+            ps.setInt(7, p.getId());
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Update failed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    public boolean deletePerson(int id) {
+        String sql = "DELETE FROM users WHERE id=?";
+        try (PreparedStatement ps = getConn().prepareStatement(sql)) {
+            ps.setInt(1, id);
+            return ps.executeUpdate() > 0;
+        } catch (SQLException e) {
+            System.err.println("Delete failed: " + e.getMessage());
+            return false;
+        }
+    }
+
+    private Person mapRow(ResultSet rs) throws SQLException {
+        String fullName = rs.getString("name");
+        String[] parts = fullName != null ? fullName.split(" ", 2) : new String[]{"", ""};
+        return new Person(
+                rs.getInt("id"), parts[0], parts.length > 1 ? parts[1] : "",
+                rs.getString("email"), rs.getString("phone"),
+                rs.getString("address"), rs.getString("password"),
+                rs.getString("photo_path")
+        );
+    }
+
+    public void closeConnection() {
+        try {
+            if (conn != null && !conn.isClosed()) conn.close();
+            DriverManager.getConnection("jdbc:derby:;shutdown=true");
+        } catch (SQLException e) {
+            if (e.getSQLState().equals("XJ015")) System.out.println("Derby shut down cleanly.");
+        }
+    }
 }

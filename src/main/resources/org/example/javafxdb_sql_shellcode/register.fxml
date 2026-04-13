@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.javafxdb_sql_shellcode.RegisterController"
+            stylesheets="@styles.css"
+            prefWidth="500" prefHeight="500">
+
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <padding><Insets top="30" right="60" bottom="30" left="60"/></padding>
+
+            <Label text="Create Account 🎉"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+
+            <TextField fx:id="firstNameField" promptText="First Name"  prefWidth="300"/>
+            <TextField fx:id="lastNameField"  promptText="Last Name"   prefWidth="300"/>
+            <TextField fx:id="emailField"     promptText="Email"       prefWidth="300"/>
+            <TextField fx:id="phoneField"     promptText="Phone"       prefWidth="300"/>
+            <TextField fx:id="addressField"   promptText="Address"     prefWidth="300"/>
+            <PasswordField fx:id="passwordField" promptText="Password" prefWidth="300"/>
+
+            <Label fx:id="errorLabel" text="" style="-fx-text-fill: red;"/>
+            <Label fx:id="successLabel" text="" style="-fx-text-fill: green;"/>
+
+            <Button text="Register" onAction="#handleRegister"
+                    styleClass="btn-primary" prefWidth="300"/>
+
+            <Button text="Back to Login" onAction="#goToLogin"
+                    styleClass="btn-primary" prefWidth="300"/>
+        </VBox>
+    </center>
+
+</BorderPane>

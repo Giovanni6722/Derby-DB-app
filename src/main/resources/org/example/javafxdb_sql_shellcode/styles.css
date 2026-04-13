@@ -1,0 +1,136 @@
+/* ── Light Theme (default) ── */
+.root {
+    -fx-background-color: #f4f4f4;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.label, .text {
+    -fx-text-fill: #1a1a1a;
+}
+
+.table-view {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+}
+
+.table-view .column-header {
+    -fx-background-color: #4a90d9;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #4a90d9;
+    -fx-text-fill: white;
+}
+
+.btn-primary {
+    -fx-background-color: #4a90d9;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-primary:hover {
+    -fx-background-color: #357abd;
+}
+
+.btn-danger {
+    -fx-background-color: #e74c3c;
+    -fx-text-fill: white;
+    -fx-background-radius: 6;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #c0392b;
+}
+
+.text-field, .password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 4;
+    -fx-padding: 6;
+}
+
+.menu-bar {
+    -fx-background-color: #4a90d9;
+}
+
+.menu-bar .menu .label {
+    -fx-text-fill: white;
+}
+
+/* Dark Theme */
+.dark {
+    -fx-background-color: #1e1e2e;
+    -fx-text-fill: #cdd6f4;
+}
+
+.dark .label {
+    -fx-text-fill: #cdd6f4;
+}
+
+.dark .table-view {
+    -fx-background-color: #313244;
+    -fx-border-color: #45475a;
+}
+
+.dark .table-view .column-header {
+    -fx-background-color: #89b4fa;
+}
+
+.dark .table-view .column-header .label {
+    -fx-text-fill: #1e1e2e;
+}
+
+.dark .table-view .table-cell {
+    -fx-text-fill: #cdd6f4;
+    -fx-border-color: transparent;
+}
+
+.dark .table-row-cell {
+    -fx-background-color: #313244;
+}
+
+.dark .table-row-cell:odd {
+    -fx-background-color: #292940;
+}
+
+.dark .table-row-cell:selected {
+    -fx-background-color: #89b4fa;
+}
+
+.dark .table-row-cell:selected .table-cell {
+    -fx-text-fill: #1e1e2e;
+}
+
+.dark .text-field, .dark .password-field {
+    -fx-background-color: #313244;
+    -fx-text-fill: #cdd6f4;
+    -fx-border-color: #45475a;
+    -fx-prompt-text-fill: #888;
+}
+
+.dark .menu-bar {
+    -fx-background-color: #181825;
+}
+
+.dark .menu-bar .menu .label {
+    -fx-text-fill: #cdd6f4;
+}
+
+.dark .btn-primary {
+    -fx-background-color: #89b4fa;
+    -fx-text-fill: #1e1e2e;
+}
+
+.dark .btn-danger {
+    -fx-background-color: #f38ba8;
+    -fx-text-fill: #1e1e2e;
+}

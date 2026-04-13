@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.geometry.Insets?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml"
+           fx:controller="org.example.javafxdb_sql_shellcode.SplashController"
+           stylesheets="@styles.css"
+           style="-fx-background-color: #4a90d9;"
+           prefWidth="500" prefHeight="350">
+
+    <VBox alignment="CENTER" spacing="20">
+        <Label text="👤 Person Manager"
+               style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Manage your contacts with ease"
+               style="-fx-font-size: 14px; -fx-text-fill: #e0eeff;"/>
+        <ProgressBar fx:id="progressBar" prefWidth="300" progress="0"/>
+        <Label fx:id="loadingLabel" text="Loading..."
+               style="-fx-text-fill: white; -fx-font-size: 12px;"/>
+    </VBox>
+
+</StackPane>

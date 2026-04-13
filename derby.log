@@ -1,0 +1,13 @@
+----------------------------------------------------------------
+Mon Apr 13 16:21:17 EDT 2026:
+Booting Derby version The Apache Software Foundation - Apache Derby - 10.17.1.0 - (1913217): instance a816c00e-019d-8881-7089-00001c8a7108 
+on database directory C:\Users\Gio\IdeaProjects\JavaFxDB_SQL_ShellCode3_2\DBname with class loader jdk.internal.loader.ClassLoaders$AppClassLoader@65b3120a 
+Loaded from file:/C:/Users/Gio/.m2/repository/org/apache/derby/derby/10.17.1.0/derby-10.17.1.0.jar
+java.vendor=Oracle Corporation
+java.runtime.version=23.0.2+7-58
+user.dir=C:\Users\Gio\IdeaProjects\JavaFxDB_SQL_ShellCode3_2
+os.name=Windows 11
+os.arch=amd64
+os.version=10.0
+derby.system.home=null
+Database Class Loader started - derby.database.classpath=''

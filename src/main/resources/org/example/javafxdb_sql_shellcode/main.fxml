@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.javafxdb_sql_shellcode.MainController"
+            stylesheets="@styles.css">
+
+    <!--Menu Bar-->
+    <top>
+        <MenuBar fx:id="menuBar">
+            <Menu text="File">
+                <MenuItem text="New Person"     onAction="#handleAdd"        accelerator="Ctrl+N"/>
+                <MenuItem text="Open / Connect" onAction="#handleConnect"    accelerator="Ctrl+O"/>
+                <SeparatorMenuItem/>
+                <MenuItem text="Exit"           onAction="#handleExit"       accelerator="Ctrl+Q"/>
+            </Menu>
+            <Menu text="Edit">
+                <MenuItem text="Edit Selected"   onAction="#handleEdit"      accelerator="Ctrl+E"/>
+                <MenuItem text="Delete Selected" onAction="#handleDelete"    accelerator="Delete"/>
+            </Menu>
+            <Menu text="View">
+                <MenuItem text="Toggle Dark Mode" onAction="#handleThemeToggle" accelerator="Ctrl+D"/>
+                <MenuItem text="Refresh Table"    onAction="#handleRefresh"     accelerator="F5"/>
+            </Menu>
+            <Menu text="Help">
+                <MenuItem text="About / Challenges" onAction="#handleHelp"/>
+            </Menu>
+        </MenuBar>
+    </top>
+
+    <!--Center: Table ── -->
+    <center>
+        <VBox spacing="10" BorderPane.alignment="CENTER">
+            <padding><Insets top="10" right="15" bottom="10" left="15"/></padding>
+
+            <!-- Search bar -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <TextField fx:id="searchField" promptText="Search by name..."
+                           prefWidth="250" onAction="#handleSearch"/>
+                <Button text="Search" onAction="#handleSearch" styleClass="btn-primary"/>
+                <Button text="Show All" onAction="#handleRefresh" styleClass="btn-primary"/>
+            </HBox>
+
+            <!-- Table -->
+            <TableView fx:id="personTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId"        text="ID"      prefWidth="50"/>
+                    <TableColumn fx:id="colFirstName" text="First"   prefWidth="100"/>
+                    <TableColumn fx:id="colLastName"  text="Last"    prefWidth="100"/>
+                    <TableColumn fx:id="colEmail"     text="Email"   prefWidth="180"/>
+                    <TableColumn fx:id="colPhone"     text="Phone"   prefWidth="110"/>
+                    <TableColumn fx:id="colAddress"   text="Address" prefWidth="160"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- Bottom: Form + Buttons-->
+    <bottom>
+        <VBox spacing="10" style="-fx-background-color: inherit;">
+            <padding><Insets top="10" right="15" bottom="15" left="15"/></padding>
+
+            <!-- Profile photo row -->
+            <HBox spacing="10" alignment="CENTER_LEFT">
+                <ImageView fx:id="profilePhoto" fitWidth="60" fitHeight="60"
+                           preserveRatio="true" style="-fx-border-color: gray; -fx-border-width: 1;"/>
+                <Button text="Upload Photo" onAction="#handlePhotoUpload" styleClass="btn-primary"/>
+                <Label fx:id="photoLabel" text="No photo selected"/>
+            </HBox>
+
+            <!-- Input fields -->
+            <GridPane hgap="10" vgap="8">
+                <Label text="First Name:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                <TextField fx:id="fieldFirstName" promptText="First Name"
+                           GridPane.columnIndex="1" GridPane.rowIndex="0" prefWidth="150"/>
+
+                <Label text="Last Name:" GridPane.columnIndex="2" GridPane.rowIndex="0"/>
+                <TextField fx:id="fieldLastName" promptText="Last Name"
+                           GridPane.columnIndex="3" GridPane.rowIndex="0" prefWidth="150"/>
+
+                <Label text="Email:" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                <TextField fx:id="fieldEmail" promptText="Email"
+                           GridPane.columnIndex="1" GridPane.rowIndex="1" prefWidth="150"/>
+
+                <Label text="Phone:" GridPane.columnIndex="2" GridPane.rowIndex="1"/>
+                <TextField fx:id="fieldPhone" promptText="Phone"
+                           GridPane.columnIndex="3" GridPane.rowIndex="1" prefWidth="150"/>
+
+                <Label text="Address:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                <TextField fx:id="fieldAddress" promptText="Address"
+                           GridPane.columnIndex="1" GridPane.rowIndex="2" prefWidth="150"/>
+
+                <Label text="Password:" GridPane.columnIndex="2" GridPane.rowIndex="2"/>
+                <PasswordField fx:id="fieldPassword" promptText="Password"
+                               GridPane.columnIndex="3" GridPane.rowIndex="2" prefWidth="150"/>
+            </GridPane>
+
+            <!-- Action buttons -->
+            <HBox spacing="10">
+                <Button text="➕ Add"    onAction="#handleAdd"    styleClass="btn-primary"/>
+                <Button text="✏️ Edit"   onAction="#handleEdit"   styleClass="btn-primary"/>
+                <Button text="🗑️ Delete" onAction="#handleDelete" styleClass="btn-danger"/>
+                <Button text="🔄 Clear"  onAction="#handleClear"  styleClass="btn-primary"/>
+            </HBox>
+        </VBox>
+    </bottom>
+
+</BorderPane>

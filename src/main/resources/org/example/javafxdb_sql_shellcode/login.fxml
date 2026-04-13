@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="org.example.javafxdb_sql_shellcode.LoginController"
+            stylesheets="@styles.css"
+            prefWidth="500" prefHeight="400">
+
+    <center>
+        <VBox alignment="CENTER" spacing="15">
+            <padding><Insets top="40" right="60" bottom="40" left="60"/></padding>
+
+            <Label text="Welcome Back 👋"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold;"/>
+            <Label text="Sign in to continue"
+                   style="-fx-text-fill: #888;"/>
+
+            <TextField fx:id="emailField" promptText="Email" prefWidth="300"/>
+            <PasswordField fx:id="passwordField" promptText="Password" prefWidth="300"/>
+
+            <Label fx:id="errorLabel" text="" style="-fx-text-fill: red;"/>
+
+            <Button text="Login" onAction="#handleLogin"
+                    styleClass="btn-primary" prefWidth="300"/>
+
+            <Separator/>
+
+            <Label text="Don't have an account?"/>
+            <Button text="Register" onAction="#goToRegister"
+                    styleClass="btn-primary" prefWidth="300"/>
+        </VBox>
+    </center>
+
+</BorderPane>
